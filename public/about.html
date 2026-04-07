@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Tech AI Blog</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <meta name="description" content="A state-of-the-art tech and AI blog featuring the latest news, tutorials, and innovations.">
+
+    <!-- Google Fonts (Inter and Outfit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .about-hero {
+            padding: 18rem 0 10rem;
+            background: var(--bg-secondary);
+        }
+        
+        .counter-box {
+            background: var(--bg-tertiary);
+            padding: 4rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .counter-box h2 {
+            font-size: 4.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .team-card {
+            background: var(--bg-secondary);
+            border-radius: 2rem;
+            overflow: hidden;
+            text-align: center;
+            padding: 4rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-fast);
+        }
+
+        .team-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-1rem);
+        }
+
+        .team-img {
+            width: 15rem;
+            height: 15rem;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 3rem;
+            border: 5px solid var(--bg-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="loader">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button id="goToTopBtn" class="go-to-top" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="brand-text">AI<span class="highlight">Nexus</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="blogs.html">Articles</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="contact.html" class="btn btn-primary btn-subscribe">Subscribe</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-hero">
+            <div class="container text-center">
+                <span class="section-subtitle reveal-up">Our Story</span>
+                <h1 class="reveal-up mt-3">Leading the <span class="text-gradient">Tech Revolution</span></h1>
+                <p class="reveal-up mx-auto mt-4" style="max-width: 700px;">AINexus was founded in 2024 with a single mission: to provide the most technical, forward-thinking, and insightful analysis of Artificial Intelligence and its impact on humanity.</p>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6 mb-5 mb-lg-0 reveal-left">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" class="w-100 rounded-5" alt="Team Work">
+                    </div>
+                    <div class="col-lg-6 ps-lg-5 reveal-right">
+                        <h2 class="section-title">A Vision Driven by <span class="text-gradient">Data</span></h2>
+                        <p class="mb-4">We believe that the future is being written in code. Our writers are technologists, researchers, and engineers who live at the edge of innovation. We don't just report news; we analyze the underlying structures of the digital world.</p>
+                        <p>Through our comprehensive guides, news pieces, and opinion editorials, we empower our readers to not just understand technology, but to master it.</p>
+                    </div>
+                </div>
+
+                <div class="row mt-5 g-4 reveal-up">
+                    <div class="col-md-4">
+                        <div class="counter-box">
+                            <h2>500k+</h2>
+                            <p class="m-0">Monthly Readers</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="counter-box">
+                            <h2>1.2k+</h2>
+                            <p class="m-0">Expert Articles</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="counter-box">
+                            <h2>50+</h2>
+                            <p class="m-0">Tech Partners</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding bg-tertiary">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-subtitle">The Brains</span>
+                    <h2 class="section-title text-center">Meet Our <span class="text-gradient">Experts</span></h2>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-lg-4 col-md-6 reveal-up">
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop" class="team-img" alt="Founder">
+                            <h4>Dr. Elena Thorne</h4>
+                            <p class="text-muted">Editor-in-Chief & Founder</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 reveal-up" style="transition-delay: 0.1s;">
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop" class="team-img" alt="Writer">
+                            <h4>James Wilson</h4>
+                            <p class="text-muted">Senior AI Correspondent</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 reveal-up" style="transition-delay: 0.2s;">
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" class="team-img" alt="Analyst">
+                            <h4>Sofia Rossi</h4>
+                            <p class="text-muted">Hardware Systems Analyst</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row pt-5 pb-4">
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-widget">
+                    <a class="footer-brand" href="index.html">
+                        <span class="brand-text">AI<span class="highlight">Nexus</span></span>
+                    </a>
+                    <p class="mt-4 template-desc">Exploring the frontiers of Artificial Intelligence, Machine Learning, and cutting-edge technology. Stay ahead of the curve.</p>
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-3 col-6 mb-4 mb-md-0 footer-widget">
+                    <h4 class="widget-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blogs.html">Latest Articles</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-3 col-6 mb-4 mb-md-0 footer-widget">
+                    <h4 class="widget-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Machine Learning</a></li>
+                        <li><a href="#">Neural Networks</a></li>
+                        <li><a href="#">Tech News</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-12 footer-widget">
+                    <h4 class="widget-title">Newsletter</h4>
+                    <p>Subscribe to get the latest tech news and updates delivered to your inbox.</p>
+                    <form class="newsletter-form mt-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email Address" required>
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom border-top pb-3 pt-4">
+                <p class="copyright mb-0">&copy; <span id="currentYear"></span> AINexus. All Rights Reserved. Designed with <i class="fas fa-heart text-danger"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- GSAP Foundation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis (Smooth Scrolling) -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/swiper-init.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+

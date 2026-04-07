@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <style>
+        .about-hero {
+            padding: 18rem 0 10rem;
+            background: var(--bg-secondary);
+        }
+        
+        .counter-box {
+            background: var(--bg-tertiary);
+            padding: 4rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .counter-box h2 {
+            font-size: 4.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .team-card {
+            background: var(--bg-secondary);
+            border-radius: 2rem;
+            overflow: hidden;
+            text-align: center;
+            padding: 4rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-fast);
+        }
+
+        .team-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-1rem);
+        }
+
+        .team-img {
+            width: 15rem;
+            height: 15rem;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 3rem;
+            border: 5px solid var(--bg-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/components') %>
+    <%- include('../partials/header') %>
+
+    <main>
+        <section class="about-hero">
+            <div class="container text-center">
+                <span class="section-subtitle reveal-up">Our Story</span>
+                <h1 class="reveal-up mt-3">Leading the <span class="text-gradient">Tech Revolution</span></h1>
+                <p class="reveal-up mx-auto mt-4" style="max-width: 700px;">AINexus was founded in 2024 with a single mission: to provide the most technical, forward-thinking, and insightful analysis of Artificial Intelligence and its impact on humanity.</p>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6 mb-5 mb-lg-0 reveal-left">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" class="w-100 rounded-5" alt="Team Work">
+                    </div>
+                    <div class="col-lg-6 ps-lg-5 reveal-right">
+                        <h2 class="section-title">A Vision Driven by <span class="text-gradient">Data</span></h2>
+                        <p class="mb-4">We believe that the future is being written in code. Our writers are technologists, researchers, and engineers who live at the edge of innovation. We don't just report news; we analyze the underlying structures of the digital world.</p>
+                        <p>Through our comprehensive guides, news pieces, and opinion editorials, we empower our readers to not just understand technology, but to master it.</p>
+                    </div>
+                </div>
+
+                <div class="row mt-5 g-4 reveal-up">
+                    <div class="col-md-4">
+                        <div class="counter-box">
+                            <h2>500k+</h2>
+                            <p class="m-0">Monthly Readers</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="counter-box">
+                            <h2>1.2k+</h2>
+                            <p class="m-0">Expert Articles</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="counter-box">
+                            <h2>50+</h2>
+                            <p class="m-0">Tech Partners</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding bg-tertiary">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-subtitle">The Brains</span>
+                    <h2 class="section-title text-center">Meet Our <span class="text-gradient">Experts</span></h2>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-lg-4 col-md-6 reveal-up">
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop" class="team-img" alt="Founder">
+                            <h4>Dr. Elena Thorne</h4>
+                            <p class="text-muted">Editor-in-Chief & Founder</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 reveal-up" style="transition-delay: 0.1s;">
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop" class="team-img" alt="Writer">
+                            <h4>James Wilson</h4>
+                            <p class="text-muted">Senior AI Correspondent</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 reveal-up" style="transition-delay: 0.2s;">
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" class="team-img" alt="Analyst">
+                            <h4>Sofia Rossi</h4>
+                            <p class="text-muted">Hardware Systems Analyst</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/scripts') %>
+</body>
+</html>

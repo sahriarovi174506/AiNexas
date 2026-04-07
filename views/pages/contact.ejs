@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <style>
+        .contact-hero {
+            padding: 18rem 0 8rem;
+            background: var(--bg-secondary);
+        }
+        
+        .info-card {
+            background: var(--bg-tertiary);
+            padding: 4rem;
+            border-radius: 2rem;
+            height: 100%;
+            border: 1px solid var(--border-color);
+        }
+        
+        .info-icon {
+            width: 6rem;
+            height: 6rem;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1.5rem;
+            font-size: 2.4rem;
+            color: #fff;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-form-wrap {
+            background: var(--bg-secondary);
+            padding: 5rem;
+            border-radius: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--box-shadow);
+        }
+
+        .map-wrapper {
+            border-radius: 3rem;
+            overflow: hidden;
+            height: 40rem;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/components') %>
+    <%- include('../partials/header') %>
+
+    <main>
+        <section class="contact-hero">
+            <div class="container text-center">
+                <span class="section-subtitle reveal-up">Get in touch</span>
+                <h1 class="reveal-up mt-3">Connect with <span class="text-gradient">AINexus</span></h1>
+                <p class="reveal-up mx-auto mt-4" style="max-width: 600px;">Have a news tip, partnership proposal, or just want to say hello? Our team is always ready to connect with the tech community.</p>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-4 reveal-left">
+                        <div class="d-flex flex-column gap-4 h-100">
+                            <div class="info-card">
+                                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                                <h4>Email Us</h4>
+                                <p class="m-0">hello@ainexus.tech</p>
+                                <p class="m-0">press@ainexus.tech</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <h4>Our HQ</h4>
+                                <p class="m-0">Silicon Valley Alpha Complex</p>
+                                <p class="m-0">Palo Alto, CA 94301</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                                <h4>Call Support</h4>
+                                <p class="m-0">+1 (555) 012-3456</p>
+                                <p class="m-0">Mon-Fri: 9am - 6pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-8 reveal-right">
+                        <div class="contact-form-wrap">
+                            <h2 class="mb-5">Send us a <span class="text-gradient">Message</span></h2>
+                            <form class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted" style="font-size: 1.4rem;">Full Name</label>
+                                    <input type="text" class="form-control bg-dark text-white border-secondary p-3" placeholder="John Doe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted" style="font-size: 1.4rem;">Email Address</label>
+                                    <input type="email" class="form-control bg-dark text-white border-secondary p-3" placeholder="john@example.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted" style="font-size: 1.4rem;">Subject</label>
+                                    <input type="text" class="form-control bg-dark text-white border-secondary p-3" placeholder="Partnership Inquiry">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted" style="font-size: 1.4rem;">Your Message</label>
+                                    <textarea class="form-control bg-dark text-white border-secondary p-3" rows="6" placeholder="How can we help?"></textarea>
+                                </div>
+                                <div class="col-12 mt-5">
+                                    <button class="btn btn-primary px-5 py-3 w-100">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-5 pt-5 reveal-up">
+                    <div class="map-wrapper">
+                        <!-- Placeholder for a real map - styled to look like it belongs -->
+                        <div class="w-100 h-100 bg-dark d-flex align-items-center justify-content-center" style="background-image: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200&auto=format&fit=crop'); background-size: cover; background-position: center; filter: grayscale(1) contrast(1.2) brightness(0.5);">
+                            <div class="text-center">
+                                <i class="fas fa-map-marked-alt text-cyan mb-3" style="font-size: 5rem;"></i>
+                                <h3 class="text-white">Interactive HQ Map Loading...</h3>
+                                <p class="text-muted">Palo Alto Technology Center</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/scripts') %>
+</body>
+</html>

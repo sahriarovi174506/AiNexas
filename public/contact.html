@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Tech AI Blog</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <meta name="description" content="A state-of-the-art tech and AI blog featuring the latest news, tutorials, and innovations.">
+
+    <!-- Google Fonts (Inter and Outfit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .contact-hero {
+            padding: 18rem 0 8rem;
+            background: var(--bg-secondary);
+        }
+        
+        .info-card {
+            background: var(--bg-tertiary);
+            padding: 4rem;
+            border-radius: 2rem;
+            height: 100%;
+            border: 1px solid var(--border-color);
+        }
+        
+        .info-icon {
+            width: 6rem;
+            height: 6rem;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1.5rem;
+            font-size: 2.4rem;
+            color: #fff;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-form-wrap {
+            background: var(--bg-secondary);
+            padding: 5rem;
+            border-radius: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--box-shadow);
+        }
+
+        .map-wrapper {
+            border-radius: 3rem;
+            overflow: hidden;
+            height: 40rem;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="loader">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button id="goToTopBtn" class="go-to-top" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <span class="brand-text">AI<span class="brand-heart">Nexus</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blogs.html">Articles</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="contact.html" class="btn btn-primary magnetic-target">Subscribe</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section-padding bg-black" style="padding-top: 18rem;">
+            <div class="container text-center">
+                <span class="section-subtitle reveal-up">Direct Sync</span>
+                <h1 class="reveal-up mt-3">Connect to the <span class="text-gradient">Hub</span></h1>
+                <p class="reveal-up mx-auto mt-4" style="max-width: 600px; font-size: 2rem;">Initiate a handshake protocol with our neural network (support team).</p>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-4 reveal-left">
+                        <div class="d-flex flex-column gap-4 h-100">
+                            <div class="info-card">
+                                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                                <h4>Email Us</h4>
+                                <p class="m-0">hello@ainexus.tech</p>
+                                <p class="m-0">press@ainexus.tech</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <h4>Our HQ</h4>
+                                <p class="m-0">Silicon Valley Alpha Complex</p>
+                                <p class="m-0">Palo Alto, CA 94301</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                                <h4>Call Support</h4>
+                                <p class="m-0">+1 (555) 012-3456</p>
+                                <p class="m-0">Mon-Fri: 9am - 6pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-8 reveal-right">
+                        <div class="contact-form-wrap">
+                            <h2 class="mb-5">Send us a <span class="text-gradient">Message</span></h2>
+                            <form class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label text-white" style="font-size: 1.4rem;">Full Name</label>
+                                    <input type="text" class="form-control bg-dark text-white border-secondary p-3" placeholder="John Doe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-white" style="font-size: 1.4rem;">Email Address</label>
+                                    <input type="email" class="form-control bg-dark text-white border-secondary p-3" placeholder="john@example.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-white" style="font-size: 1.4rem;">Subject</label>
+                                    <input type="text" class="form-control bg-dark text-white border-secondary p-3" placeholder="Partnership Inquiry">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-white" style="font-size: 1.4rem;">Your Message</label>
+                                    <textarea class="form-control bg-dark text-white border-secondary p-3" rows="6" placeholder="How can we help?"></textarea>
+                                </div>
+                                <div class="col-12 mt-5">
+                                    <button class="btn btn-primary px-5 py-3 w-100">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-5 pt-5 reveal-up">
+                    <div class="map-wrapper">
+                        <!-- Placeholder for a real map - styled to look like it belongs -->
+                        <div class="w-100 h-100 bg-dark d-flex align-items-center justify-content-center" style="background-image: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200&auto=format&fit=crop'); background-size: cover; background-position: center; filter: grayscale(1) contrast(1.2) brightness(0.5);">
+                            <div class="text-center">
+                                <i class="fas fa-map-marked-alt text-cyan mb-3" style="font-size: 5rem;"></i>
+                                <h3 class="text-white">Map Loading...</h3>
+                                <p class="text-muted">Palo Alto Technology Center</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row pt-5 pb-4">
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-widget">
+                    <a class="footer-brand" href="index.html">
+                        <span class="brand-text">AI<span class="highlight">Nexus</span></span>
+                    </a>
+                    <p class="mt-4 template-desc">Exploring the frontiers of Artificial Intelligence, Machine Learning, and cutting-edge technology. Stay ahead of the curve.</p>
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-3 col-6 mb-4 mb-md-0 footer-widget">
+                    <h4 class="widget-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blogs.html">Latest Articles</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-3 col-6 mb-4 mb-md-0 footer-widget">
+                    <h4 class="widget-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Machine Learning</a></li>
+                        <li><a href="#">Neural Networks</a></li>
+                        <li><a href="#">Tech News</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-12 footer-widget">
+                    <h4 class="widget-title">Newsletter</h4>
+                    <p>Subscribe to get the latest tech news and updates delivered to your inbox.</p>
+                    <form class="newsletter-form mt-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email Address" required>
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom border-top pb-3 pt-4">
+                <p class="copyright mb-0">&copy; <span id="currentYear"></span> AINexus. All Rights Reserved. Designed with <i class="fas fa-heart text-danger"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- GSAP Foundation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis (Smooth Scrolling) -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/swiper-init.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+

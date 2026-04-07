@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <style>
+        .blog-single-header {
+            padding: 18rem 0 10rem;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+        
+        .blog-content {
+            font-size: 1.8rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        
+        .blog-content h2, .blog-content h3 {
+            color: var(--text-primary);
+            margin: 4rem 0 2rem;
+        }
+        
+        .blog-content p {
+            margin-bottom: 2.5rem;
+        }
+
+        .blog-featured-img {
+            border-radius: 3rem;
+            overflow: hidden;
+            margin-bottom: 5rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .sidebar-widget {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            border-radius: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            background: var(--bg-tertiary);
+            padding: 4rem;
+            border-radius: 2rem;
+            margin: 6rem 0;
+        }
+
+        .author-img {
+            width: 10rem;
+            height: 10rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .share-links a {
+            width: 4.5rem;
+            height: 4.5rem;
+            background: var(--bg-tertiary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 1rem;
+            transition: var(--transition-fast);
+        }
+
+        .share-links a:hover {
+            background: var(--accent-cyan);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .sticky-sidebar {
+            position: sticky;
+            top: 12rem;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/components') %>
+    <%- include('../partials/header') %>
+
+    <main>
+        <section class="blog-single-header">
+            <div class="container text-center">
+                <span class="section-subtitle reveal-up">Development • Oct 20, 2025</span>
+                <h1 class="reveal-up mt-3 mb-4" style="font-size: 5.6rem; max-width: 900px; margin: 0 auto;">Mastering the Art of AI-Powered Development Workflows</h1>
+                <div class="d-flex align-items-center justify-content-center gap-3 reveal-up">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop" style="width: 4rem; height: 4rem; border-radius: 50%;" alt="Author">
+                    <span class="fw-bold">Sarah Jenkins</span>
+                    <span class="text-muted">•</span>
+                    <span class="text-muted">8 min read</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="pb-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="blog-featured-img reveal-up">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" class="w-100" alt="Featured Image">
+                        </div>
+                        
+                        <div class="blog-content reveal-up">
+                            <p>Artificial Intelligence is no longer a futuristic concept; it's a present-day reality that is fundamentally altering how software is conceived, designed, and deployed. From Copilots that assist with code generation to LLMs that help in architecting complex systems, the landscape is shifting rapidly.</p>
+                            
+                            <h2>The Rise of Autonomous Coding</h2>
+                            <p>We've moved beyond simple autocomplete features. Modern AI models can understand the context of an entire repository, suggesting not just lines of code, but entire modules that adhere to established patterns within the codebase.</p>
+                            
+                            <blockquote>
+                                <p class="fst-italic border-start border-4 border-cyan ps-4 my-5" style="font-size: 2.2rem; color: var(--text-primary);">"The greatest impact of AI isn't in writing code faster, but in allowing engineers to think at a higher level of abstraction."</p>
+                            </blockquote>
+                            
+                            <h3>Integrating AI into Your Daily Flow</h3>
+                            <p>Effective AI utilization requires a mindset shift. It's about treating the AI as a highly capable but sometimes overconfident junior partner. Verification and architectural oversight remain the core responsibilities of the human developer.</p>
+                            
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                        </div>
+
+                        <!-- Author Box -->
+                        <div class="author-box reveal-up">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop" class="author-img" alt="Author">
+                            <div>
+                                <h4 class="mb-2">Sarah Jenkins</h4>
+                                <p class="mb-3" style="font-size: 1.5rem;">Principal AI Researcher and Tech Blogger focusing on the intersection of human creativity and machine intelligence.</p>
+                                <div class="share-links">
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comments section placeholder -->
+                        <div class="reveal-up mt-5">
+                            <h3 class="mb-4">Leave a Reply</h3>
+                            <form class="row g-4">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control bg-dark text-white border-secondary p-3" placeholder="Name">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control bg-dark text-white border-secondary p-3" placeholder="Email">
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control bg-dark text-white border-secondary p-3" rows="5" placeholder="Comment"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary px-5 py-3">Post Comment</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 mt-5 mt-lg-0">
+                        <div class="sticky-sidebar">
+                            <div class="sidebar-widget reveal-right">
+                                <h4 class="mb-4">Search Articles</h4>
+                                <div class="input-group">
+                                    <input type="text" class="form-control bg-dark text-white border-secondary p-3" placeholder="Keywords...">
+                                    <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="sidebar-widget reveal-right">
+                                <h4 class="mb-4">Recent Posts</h4>
+                                <ul class="list-unstyled d-flex flex-column gap-4">
+                                    <li class="d-flex gap-3">
+                                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=80" class="rounded" alt="Post">
+                                        <div>
+                                            <h5 class="m-0" style="font-size: 1.5rem;"><a href="#">AI Ethics in 2026</a></h5>
+                                            <span class="text-muted" style="font-size: 1.2rem;">Oct 12, 2025</span>
+                                        </div>
+                                    </li>
+                                    <li class="d-flex gap-3">
+                                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=80" class="rounded" alt="Post">
+                                        <div>
+                                            <h5 class="m-0" style="font-size: 1.5rem;"><a href="#">The Future of Cloud</a></h5>
+                                            <span class="text-muted" style="font-size: 1.2rem;">Oct 10, 2025</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="sidebar-widget reveal-right">
+                                <h4 class="mb-4">Tags</h4>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="#" class="btn btn-outline py-2 px-3" style="font-size: 1.2rem;">#AI</a>
+                                    <a href="#" class="btn btn-outline py-2 px-3" style="font-size: 1.2rem;">#Tech</a>
+                                    <a href="#" class="btn btn-outline py-2 px-3" style="font-size: 1.2rem;">#Future</a>
+                                    <a href="#" class="btn btn-outline py-2 px-3" style="font-size: 1.2rem;">#Software</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/scripts') %>
+</body>
+</html>

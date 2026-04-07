@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head') %>
+    <style>
+        /* Additional page-specific styles */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 8rem;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1.6rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5rem;
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+        
+        .hero-badge .pulse {
+            width: 1rem;
+            height: 1rem;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: block;
+            box-shadow: 0 0 10px var(--accent-cyan);
+            animation: pulseAnim 2s infinite;
+        }
+        
+        @keyframes pulseAnim {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
+
+        .hero-title {
+            font-size: 8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        /* Generic Blog Cards */
+        .blog-card {
+            border-radius: 2rem;
+            overflow: hidden;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-slow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-1rem);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .blog-card-img-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .blog-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .blog-card:hover .blog-card-img {
+            transform: scale(1.05);
+        }
+
+        .blog-card-category {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 0.6rem 1.4rem;
+            border-radius: 3rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-card-content {
+            padding: 3rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-card-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            flex: 1;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            margin-top: auto;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 2rem;
+        }
+
+        .blog-meta img {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Swiper Customizations */
+        .swiper-button-next, .swiper-button-prev {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            width: 5rem;
+            height: 5rem;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-fast);
+        }
+
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 2rem;
+        }
+
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--text-muted);
+            opacity: 1;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--accent-cyan);
+        }
+
+        /* specific sections */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .cat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.6rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+        
+        .cat-card i {
+            font-size: 4rem;
+            color: var(--accent-cyan);
+            margin-bottom: 2rem;
+        }
+        
+        .cat-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Video Section */
+        .video-wrapper {
+            position: relative;
+            border-radius: 3rem;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .video-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8rem;
+            height: 8rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: var(--transition-fast);
+        }
+
+        .play-btn:hover {
+            background: var(--accent-cyan);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <%- include('partials/components') %>
+    <%- include('partials/header') %>
+
+    <main>
+        <!-- 1. Hero Section (Parallax & GSAP) -->
+        <section class="hero-section parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop');">
+            <div class="container relative z-1">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="hero-badge reveal-up">
+                            <span class="pulse"></span> Next-Gen Tech News
+                        </div>
+                        <h1 class="hero-title reveal-up">
+                            Decoding the <br>
+                            <span class="text-gradient">Future</span> of AI
+                        </h1>
+                        <p class="hero-desc reveal-up mt-4 mb-5 text-lg" style="font-size: 2rem; max-width: 60rem; color: #cbd5e1;">
+                            Dive deep into machine learning breakthroughs, neural networks, and the cutting edge of artificial intelligence shaping our tomorrow.
+                        </p>
+                        <div class="hero-btns reveal-up">
+                            <a href="#featured" class="btn btn-primary me-3">Explore Articles</a>
+                            <a href="/about" class="btn btn-outline">Our Mission</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div class="position-absolute bottom-0 start-50 translate-middle-x mb-5 reveal-up">
+                <a href="#featured" class="text-white opacity-50 text-decoration-none">
+                    <p class="mb-2 text-uppercase tracking-widest text-sm" style="font-size: 1.2rem; letter-spacing: 2px;">Scroll Down</p>
+                    <i class="fas fa-chevron-down fa-2x animate-bounce"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Featured Posts (Swiper slider) -->
+        <section id="featured" class="section-padding">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-subtitle">Must Read</span>
+                    <h2 class="section-title">Featured Spotlights</h2>
+                </div>
+                
+                <div class="swiper featured-swiper reveal-up py-4">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide">
+                            <article class="blog-card">
+                                <div class="blog-card-img-wrap">
+                                    <span class="blog-card-category">Machine Learning</span>
+                                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop" class="blog-card-img" alt="AI Core">
+                                </div>
+                                <div class="blog-card-content">
+                                    <h3 class="blog-card-title"><a href="/blog/ai-evolution">The Evolution of General Artificial Intelligence</a></h3>
+                                    <p class="blog-card-excerpt">A comprehensive look into how neural pathways and LLMs have drastically shifted from predictive text to emergent logic.</p>
+                                    <div class="blog-meta">
+                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop" alt="Author">
+                                        <div class="full-w d-flex justify-content-between w-100">
+                                            <span>Dr. Sarah Jenkins</span>
+                                            <span>Oct 12, 2025</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide">
+                            <article class="blog-card">
+                                <div class="blog-card-img-wrap">
+                                    <span class="blog-card-category">Quantum</span>
+                                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop" class="blog-card-img" alt="Quantum Computer">
+                                </div>
+                                <div class="blog-card-content">
+                                    <h3 class="blog-card-title"><a href="/blog/quantum">Quantum Supremacy: Beyond the Noise</a></h3>
+                                    <p class="blog-card-excerpt">Have we finally crossed the threshold? Explore the latest 1000-qubit processor architectures.</p>
+                                    <div class="blog-meta">
+                                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=100&auto=format&fit=crop" alt="Author">
+                                        <div class="d-flex justify-content-between w-100">
+                                            <span>Markus Orrin</span>
+                                            <span>Oct 10, 2025</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="swiper-slide">
+                            <article class="blog-card">
+                                <div class="blog-card-img-wrap">
+                                    <span class="blog-card-category">Cybersecurity</span>
+                                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop" class="blog-card-img" alt="Cyber">
+                                </div>
+                                <div class="blog-card-content">
+                                    <h3 class="blog-card-title"><a href="/blog/cyber-def">AI-Driven Zero Trust Networking</a></h3>
+                                    <p class="blog-card-excerpt">How autonomous AI guards are revolutionizing enterprise security by predicting attacks before they happen.</p>
+                                    <div class="blog-meta">
+                                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="Author">
+                                        <div class="d-flex justify-content-between w-100">
+                                            <span>Elena Rostova</span>
+                                            <span>Oct 08, 2025</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    <!-- Swiper Controls -->
+                    <div class="swiper-pagination mt-5"></div>
+                    <div class="swiper-button-prev d-none d-md-flex"></div>
+                    <div class="swiper-button-next d-none d-md-flex"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Trending Now & 4. Categories Section Combination -->
+        <section class="section-padding bg-black position-relative overflow-hidden">
+            <!-- Decorative blur -->
+            <div class="position-absolute top-0 end-0 rounded-circle" style="width: 50rem; height: 50rem; background: var(--accent-purple); filter: blur(150px); opacity: 0.15;"></div>
+            
+            <div class="container position-relative z-1">
+                <div class="row">
+                    <!-- 3. Trending Now (Sidebar left layout) -->
+                    <div class="col-lg-4 mb-5 mb-lg-0 reveal-left">
+                        <span class="section-subtitle">Hot Topics</span>
+                        <h2 class="section-title mb-5">Trending <span class="text-gradient">Now</span></h2>
+                        
+                        <div class="d-flex flex-column gap-4">
+                            <!-- Trending Item 1 -->
+                            <div class="d-flex align-items-center gap-4 glass-card p-4">
+                                <h3 class="font-heading opacity-50 m-0" style="font-size: 4rem;">01</h3>
+                                <div>
+                                    <span class="text-cyan text-sm mb-1 d-block" style="font-size: 1.2rem;">Robotics</span>
+                                    <h4 class="m-0" style="font-size: 1.8rem;"><a href="#">Boston Dynamics new humanoid fleet</a></h4>
+                                </div>
+                            </div>
+                            <!-- Trending Item 2 -->
+                            <div class="d-flex align-items-center gap-4 glass-card p-4">
+                                <h3 class="font-heading opacity-50 m-0" style="font-size: 4rem;">02</h3>
+                                <div>
+                                    <span class="text-cyan text-sm mb-1 d-block" style="font-size: 1.2rem;">Space Tech</span>
+                                    <h4 class="m-0" style="font-size: 1.8rem;"><a href="#">Mars base structural generation via AI</a></h4>
+                                </div>
+                            </div>
+                            <!-- Trending Item 3 -->
+                            <div class="d-flex align-items-center gap-4 glass-card p-4">
+                                <h3 class="font-heading opacity-50 m-0" style="font-size: 4rem;">03</h3>
+                                <div>
+                                    <span class="text-cyan text-sm mb-1 d-block" style="font-size: 1.2rem;">FinTech</span>
+                                    <h4 class="m-0" style="font-size: 1.8rem;"><a href="#">Decentralized AI trading algorithms</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 4. Categories Section -->
+                    <div class="col-lg-7 offset-lg-1 reveal-right">
+                        <span class="section-subtitle">Discovery</span>
+                        <h2 class="section-title mb-5">Explore by <span class="text-gradient">Categories</span></h2>
+                        
+                        <div class="categories-grid">
+                            <a href="/category/ai" class="cat-card">
+                                <i class="fas fa-brain"></i>
+                                <h4>AI & ML</h4>
+                                <span class="text-muted" style="font-size: 1.4rem;">45 Articles</span>
+                            </a>
+                            <a href="/category/security" class="cat-card">
+                                <i class="fas fa-shield-alt"></i>
+                                <h4>Security</h4>
+                                <span class="text-muted" style="font-size: 1.4rem;">22 Articles</span>
+                            </a>
+                            <a href="/category/hardware" class="cat-card">
+                                <i class="fas fa-microchip"></i>
+                                <h4>Hardware</h4>
+                                <span class="text-muted" style="font-size: 1.4rem;">38 Articles</span>
+                            </a>
+                            <a href="/category/software" class="cat-card">
+                                <i class="fas fa-code"></i>
+                                <h4>Software</h4>
+                                <span class="text-muted" style="font-size: 1.4rem;">86 Articles</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Latest Articles Grid -->
+        <section class="section-padding position-relative">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-end mb-5 reveal-up">
+                    <div>
+                        <span class="section-subtitle">Feed</span>
+                        <h2 class="section-title m-0">Latest <span class="text-gradient">Articles</span></h2>
+                    </div>
+                    <a href="/blogs" class="btn btn-outline d-none d-md-inline-flex">View All</a>
+                </div>
+
+                <div class="row g-5">
+                    <!-- Article 1 -->
+                    <div class="col-lg-4 col-md-6 reveal-up">
+                        <article class="blog-card">
+                            <div class="blog-card-img-wrap">
+                                <span class="blog-card-category">Hardware</span>
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" class="blog-card-img" alt="Tech">
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title"><a href="#">Graphite Microprocessors: The Next Leap</a></h3>
+                                <p class="blog-card-excerpt">Say goodbye to silicon. Graphite based architectures are changing the physical limits of Moore's Law.</p>
+                                <div class="blog-meta">
+                                    <div class="d-flex justify-content-between w-100">
+                                        <span>Tech Insider</span>
+                                        <span>Oct 05, 2025</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- Article 2 -->
+                    <div class="col-lg-4 col-md-6 reveal-up" style="transition-delay: 0.1s;">
+                        <article class="blog-card">
+                            <div class="blog-card-img-wrap">
+                                <span class="blog-card-category">Software</span>
+                                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800&auto=format&fit=crop" class="blog-card-img" alt="Code">
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title"><a href="#">Rust in Production: Why it's taking over</a></h3>
+                                <p class="blog-card-excerpt">Memory safety meets extreme performance. A dive into why enterprise backends are migrating entirely to Rust.</p>
+                                <div class="blog-meta">
+                                    <div class="d-flex justify-content-between w-100">
+                                        <span>DevOps Daily</span>
+                                        <span>Oct 03, 2025</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- Article 3 -->
+                    <div class="col-lg-4 col-md-6 reveal-up" style="transition-delay: 0.2s;">
+                        <article class="blog-card">
+                            <div class="blog-card-img-wrap">
+                                <span class="blog-card-category">Ethics</span>
+                                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop" class="blog-card-img" alt="Lab">
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="blog-card-title"><a href="#">The Ethics of Synthetic Data Generation</a></h3>
+                                <p class="blog-card-excerpt">When AI trains on AI generated data, what happens to bias, copyright, and originality?</p>
+                                <div class="blog-meta">
+                                    <div class="d-flex justify-content-between w-100">
+                                        <span>Ethics Board</span>
+                                        <span>Oct 01, 2025</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <!-- Mobile button -->
+                <div class="text-center mt-5 d-md-none reveal-up">
+                    <a href="/blogs" class="btn btn-outline">View All Articles</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Video/Interactive Content -->
+        <section class="section-padding bg-black">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 mb-5 mb-lg-0 reveal-left">
+                        <span class="section-subtitle">Exclusives</span>
+                        <h2 class="section-title">Behind the <span class="text-gradient">Scenes</span></h2>
+                        <p class="mb-4 text-lg">Watch our exclusive interview with the innovators who developed the new AGI protocols at DeepMind.</p>
+                        <a href="#" class="btn btn-primary"><i class="fas fa-play me-2"></i> Watch Full Series</a>
+                    </div>
+                    <div class="col-lg-7 reveal-right">
+                        <div class="video-wrapper parallax-element" data-speed="0.05">
+                            <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=1000&auto=format&fit=crop" alt="Video Thumbnail">
+                            <a href="#" class="play-btn"><i class="fas fa-play"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Editors' Picks (Horizontal Layout) -->
+        <section class="section-padding bg-tertiary">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-subtitle">Curated</span>
+                    <h2 class="section-title">Editors' <span class="text-gradient">Picks</span></h2>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <article class="glass-card mb-4 reveal-up d-md-flex align-items-center">
+                            <div class="w-md-50">
+                                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=800&auto=format&fit=crop" alt="Robot" style="width: 100%; height: 250px; object-fit: cover;">
+                            </div>
+                            <div class="p-5 w-md-50">
+                                <span class="text-cyan text-uppercase fw-bold mb-3 d-block" style="font-size: 1.2rem; letter-spacing: 1px;">Hardware</span>
+                                <h3 class="mb-3" style="font-size: 2.8rem;">Robotics and the Future of Labor</h3>
+                                <p class="text-secondary mb-4">An exclusive long-form piece on automated workforce dynamics.</p>
+                                <a href="#" class="text-white fw-bold">Read Article <i class="fas fa-arrow-right ms-2 text-cyan"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="glass-card reveal-up d-md-flex flex-md-row-reverse align-items-center">
+                            <div class="w-md-50">
+                                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop" alt="Matrix" style="width: 100%; height: 250px; object-fit: cover;">
+                            </div>
+                            <div class="p-5 w-md-50">
+                                <span class="text-purple text-uppercase fw-bold mb-3 d-block" style="font-size: 1.2rem; letter-spacing: 1px;">Virtual Reality</span>
+                                <h3 class="mb-3" style="font-size: 2.8rem;">The Neurological Impact of Deep VR</h3>
+                                <p class="text-secondary mb-4">We spent 7 days straight in native 8K VR. Here is what happened to our brains.</p>
+                                <a href="#" class="text-white fw-bold">Read Article <i class="fas fa-arrow-right ms-2 text-cyan"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Reader Testimonials (Swiper) -->
+        <section class="section-padding parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop');">
+            <div class="container position-relative z-1 text-center text-md-start">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 mb-5 mb-lg-0 reveal-left">
+                        <h2 class="section-title">What Our <br><span class="text-gradient">Readers</span> Say</h2>
+                        <p class="text-secondary">Join 500,000+ engineers, researchers, and tech enthusiasts who read AINexus daily.</p>
+                    </div>
+                    <div class="col-lg-8 reveal-right">
+                        <div class="swiper testimonial-swiper pb-5">
+                            <div class="swiper-wrapper">
+                                <!-- Testimonial 1 -->
+                                <div class="swiper-slide">
+                                    <div class="glass-card p-5 h-100">
+                                        <div class="text-cyan text-4xl mb-4"><i class="fas fa-quote-left"></i></div>
+                                        <p class="mb-4 fs-4 fst-italic">"AINexus has consistently been the first to report on neural net breakthroughs. Essential reading for my ML research."</p>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop" class="rounded-circle" style="width: 50px; height: 50px;" alt="User">
+                                            <div>
+                                                <h5 class="m-0" style="font-size: 1.6rem;">Jenna T.</h5>
+                                                <span class="text-muted" style="font-size: 1.2rem;">Data Scientist</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Testimonial 2 -->
+                                <div class="swiper-slide">
+                                    <div class="glass-card p-5 h-100">
+                                        <div class="text-cyan text-4xl mb-4"><i class="fas fa-quote-left"></i></div>
+                                        <p class="mb-4 fs-4 fst-italic">"As a software architect, I appreciate the deep technical dives. It's not just surface-level news, it's real insight."</p>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=100&auto=format&fit=crop" class="rounded-circle" style="width: 50px; height: 50px;" alt="User">
+                                            <div>
+                                                <h5 class="m-0" style="font-size: 1.6rem;">David L.</h5>
+                                                <span class="text-muted" style="font-size: 1.2rem;">System Architect</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="testimonial-pagination text-center mt-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Newsletter Subscription -->
+        <section class="section-padding bg-black">
+            <div class="container reveal-up">
+                <div class="glass-card p-5 text-center position-relative overflow-hidden" style="border-radius: 4rem;">
+                    <!-- Decor -->
+                    <div class="position-absolute top-50 start-50 translate-middle w-100 h-100" style="background: radial-gradient(circle, rgba(139,92,246,0.2) 0%, rgba(0,0,0,0) 70%); z-index: 0;"></div>
+                    
+                    <div class="position-relative z-1" style="max-width: 600px; margin: 0 auto;">
+                        <i class="fas fa-paper-plane mb-4 text-gradient" style="font-size: 5rem;"></i>
+                        <h2 class="mb-4" style="font-size: 4rem;">Join the Vanguard</h2>
+                        <p class="text-secondary mb-5">Get our weekly digest of the most important technological breakthroughs. No spam, just signal.</p>
+                        <form class="newsletter-form d-flex gap-2 mx-auto" style="max-width: 500px;">
+                            <input type="email" class="form-control rounded-pill flex-grow-1 px-4 py-3 bg-dark text-white border-secondary" placeholder="Enter your email" style="font-size: 1.6rem;" required>
+                            <button class="btn btn-primary rounded-pill px-5">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Footer Top/Bottom Links (Imported via partials/footer.ejs) -->
+
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/scripts') %>
+</body>
+</html>

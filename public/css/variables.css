@@ -1,0 +1,140 @@
+/* variables.css */
+:root {
+    /* HSL Color System - Bioluminescent Tech Theme */
+    --h: 230;
+    --s: 15%;
+    
+    --bg-primary: hsl(var(--h), var(--s), 4%);
+    --bg-secondary: hsl(var(--h), var(--s), 7%);
+    --bg-tertiary: hsl(var(--h), var(--s), 10%);
+    
+    /* Accents - Vibrant & Glowing */
+    --accent-blue-h: 217;
+    --accent-blue: hsl(var(--accent-blue-h), 91%, 60%);
+    --accent-cyan-h: 187;
+    --accent-cyan: hsl(var(--accent-cyan-h), 92%, 45%);
+    --accent-purple-h: 270;
+    --accent-purple: hsl(var(--accent-purple-h), 95%, 65%);
+    
+    --accent-gradient: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    --accent-glow: 0 0 20px hsla(var(--accent-blue-h), 91%, 60%, 0.3);
+    
+    /* Text Colors */
+    --text-primary: hsl(var(--h), 20%, 98%);
+    --text-secondary: hsl(var(--h), 12%, 80%);
+    --text-muted: hsl(var(--h), 100%, 100%);
+    
+    /* UI Elements */
+    --border-color: hsla(0, 0%, 100%, 0.06);
+    --glass-bg: hsla(var(--h), var(--s), 7%, 0.7);
+    --glass-border: hsla(0, 0%, 100%, 0.12);
+    --glass-blur: 16px;
+    
+    /* Typography - More dramatic scales */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Spacing */
+    --container-width: 1320px;
+    --section-pad: 14rem 0;
+    --transition-fast: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* Shadows & Depths */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    --neon-shadow: 0 0 15px hsla(var(--accent-cyan-h), 92%, 45%, 0.2);
+}
+
+html {
+    font-size: 62.5%; /* 10px = 1rem */
+    scroll-behavior: initial;
+}
+
+body {
+    background: radial-gradient(circle at top, rgba(45, 64, 135, 0.8), var(--bg-primary) 40%), var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+    text-rendering: optimizeLegibility;
+}
+
+
+/* Grain Effect Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    letter-spacing: -0.03em;
+}
+
+h1 { font-size: calc(4.8rem + 3vw); }
+h2 { font-size: calc(3.2rem + 1.5vw); }
+h3 { font-size: 3.2rem; }
+h4 { font-size: 2.4rem; }
+h5 { font-size: 2.0rem; }
+h6 { font-size: 1.6rem; }
+
+p {
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 72rem;
+    letter-spacing: 0.01em;
+}
+
+ul, ol {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.text-gradient {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+}

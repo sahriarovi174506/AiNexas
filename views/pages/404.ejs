@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <style>
+        .error-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a24 0%, #0a0a0c 100%);
+        }
+        
+        .error-code {
+            font-size: 20rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 2rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.1;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .error-content {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/components') %>
+    
+    <main class="error-page">
+        <div class="error-code">404</div>
+        <div class="container">
+            <div class="error-content reveal-up">
+                <i class="fas fa-exclamation-triangle text-cyan mb-5" style="font-size: 6rem;"></i>
+                <h1 style="font-size: 6rem;">Lost in <span class="text-gradient">Cyberspace?</span></h1>
+                <p class="mx-auto mt-4 mb-5" style="max-width: 500px; font-size: 1.8rem;">The page you are looking for has been moved to a higher dimension or encrypted beyond recognition.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="/" class="btn btn-primary px-5">Go Home</a>
+                    <a href="/blogs" class="btn btn-outline px-5">Browse Articles</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/scripts') %>
+</body>
+</html>

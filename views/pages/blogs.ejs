@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <style>
+        .page-header {
+            padding: 15rem 0 8rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.8rem 2rem;
+            border-radius: 5rem;
+            font-size: 1.4rem;
+            transition: var(--transition-fast);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: #fff;
+        }
+
+        .blog-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 2rem;
+            overflow: hidden;
+            height: 100%;
+            transition: var(--transition-slow);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-1rem);
+            box-shadow: var(--box-shadow);
+            border-color: var(--accent-cyan);
+        }
+
+        .blog-card-img-wrap {
+            aspect-ratio: 16/10;
+            overflow: hidden;
+        }
+
+        .blog-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .blog-card:hover .blog-card-img {
+            transform: scale(1.1);
+        }
+
+        .blog-card-content {
+            padding: 2.5rem;
+        }
+
+        .blog-card-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-card-excerpt {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .blog-meta {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/components') %>
+    <%- include('../partials/header') %>
+
+    <main>
+        <section class="page-header">
+            <div class="container text-center">
+                <span class="section-subtitle reveal-up">Knowledge Hub</span>
+                <h1 class="reveal-up">Explore Our <span class="text-gradient">Articles</span></h1>
+                <p class="reveal-up mx-auto mt-4" style="max-width: 600px;">The latest insights into the world of Artificial Intelligence, Technology, and Digital Innovation.</p>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+                <!-- Filters -->
+                <div class="d-flex flex-wrap gap-3 mb-5 justify-content-center reveal-up">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">AI & ML</button>
+                    <button class="filter-btn">Cybersecurity</button>
+                    <button class="filter-btn">Quantum</button>
+                    <button class="filter-btn">Robotics</button>
+                    <button class="filter-btn">Software</button>
+                </div>
+
+                <div class="row g-5">
+                    <% for(let i=1; i<=6; i++) { %>
+                    <div class="col-lg-4 col-md-6 reveal-up">
+                        <article class="blog-card">
+                            <div class="blog-card-img-wrap">
+                                <img src="https://plus.unsplash.com/premium_photo-1683121710231-903527412c90?q=80&w=800&auto=format&fit=crop" class="blog-card-img" alt="Blog Image">
+                            </div>
+                            <div class="blog-card-content">
+                                <span class="text-cyan fw-bold mb-2 d-block" style="font-size: 1.2rem; letter-spacing: 1px;">AI Trends</span>
+                                <h3 class="blog-card-title"><a href="/blog/sample-post-<%= i %>">Revolutionizing Tech with AI Agents: A New Era <%= i %></a></h3>
+                                <p class="blog-card-excerpt">Discover how autonomous agents are changing the landscape of software engineering and daily productivity tasks.</p>
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar-alt me-2"></i> Oct 15, 2025</span>
+                                    <span><i class="far fa-clock me-2"></i> 5 min read</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <% } %>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-5 reveal-up">
+                    <ul class="pagination justify-content-center gap-2">
+                        <li class="page-item disabled"><a class="page-link rounded-circle" href="#"><i class="fas fa-chevron-left"></i></a></li>
+                        <li class="page-item active"><a class="page-link rounded-circle" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link rounded-circle" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link rounded-circle" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link rounded-circle" href="#"><i class="fas fa-chevron-right"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/scripts') %>
+</body>
+</html>
